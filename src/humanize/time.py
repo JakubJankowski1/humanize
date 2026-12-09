@@ -699,3 +699,25 @@ def _rounding_by_fmt(format: str, value: float) -> float | int:
         value = float(result)
 
     return value
+
+
+
+def study_duration(minutes: int) -> str:
+    """Convert study time in minutes into a human-readable string."""
+    if minutes < 0:
+        raise ValueError("Study duration cannot be negative.")
+
+    hours, remaining_minutes = divmod(minutes, 60)
+    parts = []
+
+    if hours:
+        parts.append(f"{hours} hour" if hours == 1 else f"{hours} hours")
+
+    if remaining_minutes or not hours:
+        parts.append(
+            f"{remaining_minutes} minute"
+            if remaining_minutes == 1
+            else f"{remaining_minutes} minutes"
+        )
+
+    return " and ".join(parts)
